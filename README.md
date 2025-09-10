@@ -24,4 +24,4 @@ It supports both **CLI** (Command Line Interface) and a **Flask-based UI**, with
 - Python
 - Install dependencies:
   ```bash
-  pip install -r requirements.txt
+  python -m pip install python-binance

@@ -11,21 +11,14 @@ except ImportError:
     BinanceAPIException = Exception
     BinanceOrderException = Exception
 
-# -------------------------
-# Logging Configuration
-# -------------------------
 logging.basicConfig(
     filename="trading_bot.log",
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s",
 )
 
-# Initialize colorama for CLI colors
 init(autoreset=True)
 
-# -------------------------
-# Mock Client for Dry Run
-# -------------------------
 class MockClient:
     def futures_create_order(self, **kwargs):
         return {
@@ -39,9 +32,6 @@ class MockClient:
             "mock": True,
         }
 
-# -------------------------
-# Basic Trading Bot
-# -------------------------
 class BasicBot:
     def __init__(self, api_key, api_secret, testnet=True, mock=False):
         if mock or Client is None:
@@ -85,9 +75,6 @@ class BasicBot:
             logging.error(f"Unexpected Error: {str(e)}")
             return {"error": str(e)}
 
-# -------------------------
-# CLI Interface
-# -------------------------
 def cli_interface(bot):
     print(Fore.CYAN + "=== Trading Bot CLI ===" + Style.RESET_ALL)
     while True:
@@ -110,10 +97,6 @@ def cli_interface(bot):
         except Exception as e:
             print(Fore.RED + f"Error: {str(e)}" + Style.RESET_ALL)
             logging.error(f"CLI Error: {str(e)}")
-
-# -------------------------
-# Flask UI
-# -------------------------
 app = Flask(__name__)
 bot_instance = None
 
@@ -130,9 +113,6 @@ def place_order_api():
     logging.info(f"Flask API Order: {result}")
     return jsonify(result)
 
-# -------------------------
-# Main
-# -------------------------
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Simplified Trading Bot")
     parser.add_argument("--mode", choices=["cli", "flask"], default="cli", help="Run mode")
@@ -142,7 +122,6 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    # Dummy keys (replace later with real Testnet keys)
     api_key = "DUMMY_API_KEY"
     api_secret = "DUMMY_SECRET_KEY"
 
